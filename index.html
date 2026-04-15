@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Color</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 400px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Guess the Color Game</h1>
+
+    <button onclick="guessColor()">Red</button>
+    <button onclick="guessColor()">Blue</button>
+    <button onclick="guessColor()">Green</button>
+    <button onclick="restartGame()">Restart</button>
+
+    <p id="result"></p>
+
+    <script>
+        const colors = ["Red", "Blue", "Green", "Black", "Pink", "Skyblue", "Brown", "Navy"];
+        let randomColor = generateColor();
+        
+        function generateColor(){
+        return Math.floor(Math.random()) * colors.length;
+        }
+
+        function guessColor(userChoice) {
+            if(userChoice === randomColor) {
+                document.getElementById("result").innerText = "You Win";
+                document.body.style.backgroundcolor = randomColor;
+            }
+
+            else {  document.getElementById("result").innerText = "Try Again";
+        }
+            
+        }
+
+        function restartGame() {
+            randomColor = generateColor();
+            document.getElementById("result").innerText = " ";
+        }
+
+    </script>
+</body>
+</html>
